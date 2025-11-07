@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Главная</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Ваш сервис отслеживания шоу</h1>
+            <!-- Блок авторизации -->
+            <div class="auth-controls">
+                {% if current_user %}
+                    <span>Привет, {{ current_user.username }}!</span>
+                    <form action="/logout" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-secondary">Выйти</button>
+                    </form>
+                {% else %}
+                    <a href="/login" class="btn btn-secondary">Войти</a>
+                    <a href="/register" class="btn btn-secondary">Зарегистрироваться</a>
+                {% endif %}
+            </div>
+        </header>
+
+        <main>
+            {% if current_user %}
+                <h2>Ваш список</h2>
+                {% if shows %}
+                    <ul class="shows-list">
+                        {% for show in shows %}
+                            <li class="show-item">
+                                <span class="show-title">{{ show.title }}</span>
+                                <span class="status-hint"> - {{ show.stat }}</span>
+                                <div class="show-actions">
+                                    <a href="/{{ show.id }}/edit" class="btn btn-small btn-edit">Изменить</a>
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                    <!-- Кнопка "Добавить шоу" -->
+                    <div class="add-show">
+                        <a href="/add" class="btn btn-primary">Добавить шоу</a>
+                    </div>
+                {% else %}
+                    <p>У вас пока нет добавленных шоу.</p>
+                    <!-- Кнопка "Добавить шоу" даже если шоу нет -->
+                    <div class="add-show">
+                        <a href="/add" class="btn btn-primary">Добавить шоу</a>
+                    </div>
+                {% endif %}
+            {% else %}
+                <p>Пожалуйста, войдите в систему, чтобы увидеть свои шоу.</p>
+            {% endif %}
+        </main>
+    </div>
+</body>
+</html>

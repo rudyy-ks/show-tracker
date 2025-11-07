@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Регистрация</h1>
+
+            <!-- Сообщение об успехе -->
+            {% if success %}
+                <div class="alert success">{{ success }}</div>
+            {% endif %}
+
+            <!-- Сообщения об ошибках -->
+            {% if errors %}
+                <div class="alert error">
+                    <ul>
+                        {% for field, messages in errors.items() %}
+                            {% for message in messages %}
+                                <li>{{ message }}</li>
+                            {% endfor %}
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+        </header>
+        <main>
+            <form method="POST">
+                <div class="form-group">
+                    <label for="username">Имя пользователя:</label>
+                    <input type="text" id="username" name="username"
+                           value="{{ form.username }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email"
+                           value="{{ form.email }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Пароль:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+
+                <a href="/" class="btn btn-secondary">Вернуться на главную</a>
+            </form>
+        </main>
+    </div>
+</body>
+</html>

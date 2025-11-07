@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать шоу</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Редактировать шоу</h1>
+            <div class="auth-controls">
+                {% if current_user %}
+                    <span>Привет, {{ current_user.username }}!</span>
+                    <form action="/logout" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-secondary">Выйти</button>
+                    </form>
+                {% endif %}
+            </div>
+        </header>
+
+        <main>
+            <form method="POST" action="/{{ show.id }}/edit" class="edit-show-form">
+                <div class="form-group">
+                    <label for="title">Название шоу <span class="required">*</span></label>
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        value="{{ show.title }}"
+                        maxlength="255"
+                        required
+                    >
+                    {% if errors.title %}
+                        <div class="error">{{ errors.title[0] }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="url">Адрес сайта <span class="required">*</span></label>
+                    <input
+                        type="url"
+                        id="url"
+                        name="url"
+                        value="{{ show.url }}"
+                        placeholder="https://example.com/show"
+                        required
+                    >
+                    {% if errors.url %}
+                        <div class="error">{{ errors.url[0] }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="stat">Статус <span class="required">*</span></label>
+                    <select id="stat" name="stat" required>
+                        <option value="Смотрю" {% if show.stat == "Смотрю" or show.status == none %}selected{% endif %}>Смотрю</option>
+                        <option value="Заброшено" {% if show.stat == "Заброшено" %}selected{% endif %}>Заброшено</option>
+                        <option value="Закончено" {% if show.stat == "Закончено" %}selected{% endif %}>Закончено</option>
+                    </select>
+                    {% if errors.stat %}
+                        <div class="error">{{ errors.stat[0] }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Подтвердить</button>
+                    <a href="/" class="btn btn-secondary">Вернуться на главную</a>
+                </div>
+            </form>
+        </main>
+    </div>
+</body>
+</html>

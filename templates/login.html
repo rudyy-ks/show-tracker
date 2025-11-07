@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход в аккаунт</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Вход в аккаунт</h1>
+            <!-- Вывод ошибок -->
+            {% if errors %}
+                <div class="alert error">
+                    <strong>Ошибка:</strong>
+                    <ul style="margin: 8px 0; padding-left: 20px;">
+                        {% for field, messages in errors.items() %}
+                            {% for msg in messages %}
+                                <li>{{ msg }}</li>
+                            {% endfor %}
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+        </header>
+        <main>
+        <!-- Форма входа -->
+            <form method="POST" action="/login">
+                <div class="form-group">
+                    <label for="username">Имя пользователя</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Войти</button>
+
+
+                    <a href="/" class="btn btn-secondary">Вернуться на главную</a>
+
+            </form>
+                <a href="/register" class="btn btn-secondary">Нет аккаунта? Зарегистрироваться</a>
+            <!-- Ссылки -->
+
+        </main>
+    </div>
+</body>
+</html>
